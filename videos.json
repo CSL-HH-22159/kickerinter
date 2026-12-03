@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-25",
+ "stand": "2026-12-03",
  "videos": [
   {
    "id": "0McD48jQJ6g",
@@ -79,6 +79,14 @@
    "bereich": "sl2627",
    "saison": 2026,
    "spieltag": 9,
+   "sonder": false
+  },
+  {
+   "id": "XZ8m8WXo5No",
+   "titel": "Spieltag 10",
+   "bereich": "sl2627",
+   "saison": 2026,
+   "spieltag": 10,
    "sonder": false
   },
   {
