@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12",
+ "stand": "2026-12-14",
  "videos": [
   {
    "id": "0McD48jQJ6g",
@@ -103,6 +103,14 @@
    "bereich": "sl2627",
    "saison": 2026,
    "spieltag": 12,
+   "sonder": false
+  },
+  {
+   "id": "KdWvgDnFsQE",
+   "titel": "Spieltag 13",
+   "bereich": "sl2627",
+   "saison": 2026,
+   "spieltag": 13,
    "sonder": false
   },
   {
