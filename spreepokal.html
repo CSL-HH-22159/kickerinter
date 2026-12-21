@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spreepokal · Spreeliga Monolog</title>
+<meta name="description" content="Der Spreepokal – K.-o.-Wettbewerb der Spreeliga: Turnierbaum, Auslosung, Ergebnisse.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="magazin.css">
+<script>try { var t = localStorage.getItem('monolog-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+.sp-held{display:flex;align-items:center;gap:24px;padding:26px 0 18px}
+.sp-held img{width:96px;height:auto;flex:none;filter:drop-shadow(0 8px 18px rgba(16,24,40,.25))}
+.sp-held h1{font-family:var(--f-head);font-weight:800;font-size:clamp(34px,5vw,56px);line-height:1;margin:4px 0 6px;color:var(--ink);text-transform:uppercase}
+.sp-held p{margin:0;color:var(--ink-2);font-weight:600}
+.sp-held .sp-stand{color:var(--red-ink)}
+.sp-baum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:34px;align-items:start}
+@media(max-width:1100px){.sp-baum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.sp-baum{grid-template-columns:1fr}}
+.sp-runde h3,.sp-p3{font-family:var(--f-head);font-weight:800;font-size:1.35rem;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:6px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;color:var(--ink)}
+.sp-runde h3 small,.sp-p3 small{font-size:.85rem;color:var(--red-ink);font-weight:700}
+.sp-p3{margin-top:18px!important;border-top-width:2px!important;font-size:1.1rem!important}
+.sp-spiel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;padding:6px 10px 8px}
+.sp-spiel.sp-final{box-shadow:0 0 0 2px var(--red),var(--shadow)}
+.sp-sk,.sp-z{display:grid;grid-template-columns:14px 34px 1fr 34px 34px 40px;align-items:center;gap:6px}
+.sp-sk{grid-template-columns:1fr 34px 34px 40px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-3);padding-bottom:4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sp-sk em{font-style:normal;color:var(--red-ink)}
+.sp-z{padding:4px 0}
+.sp-h{font-size:.7rem;font-weight:700;color:var(--ink-3)}
+.sp-av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--surface-2);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-weight:700}
+.sp-n{font-family:var(--f-head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a.sp-n:hover{color:var(--red-ink)}
+.sp-z.leer .sp-n{font-family:var(--f-body);font-size:.85rem;font-weight:600;color:var(--ink-3);grid-column:3/7}
+.sp-p{text-align:center;font-variant-numeric:tabular-nums;color:var(--ink-2);font-weight:600}
+.sp-s{background:var(--surface-2);border-radius:3px;font-weight:800;color:var(--ink);padding:3px 0}
+.sp-z.sieg .sp-n{color:var(--red-ink)}
+.sp-z.sieg .sp-s{background:var(--red);color:#fff}
+.sp-z.sieg .sp-av{border-color:var(--red)}
+.sp-z.raus{opacity:.55}
+.sp-frei .sp-sk{grid-template-columns:1fr}
+.sp-freireihe{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-top:4px}
+.sp-freireihe a,.sp-freireihe span{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+.sp-freireihe img,.sp-freireihe i{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--ink-3)}
+.sp-freireihe b{font-family:var(--f-head);font-size:1rem;color:var(--ink)}
+.sp-freireihe a:hover b{color:var(--red-ink)}
+.sp-liste{padding-left:1.1em;margin:0 0 1em}
+.sp-liste li{margin-bottom:.45em}
+.sp-tab{margin:.4em 0 1.2em;width:100%}
+.sp-tab td:first-child{font-weight:700;color:var(--red-ink)}
+.sp-termine{width:100%}
+.sp-termine td{padding:8px 14px;border-top:1px solid var(--line);font-size:.9rem}
+.sp-termine td:first-child{font-weight:700}
+.sp-termine small{display:block;color:var(--ink-3)}
+.sp-regeln{font-size:.88rem;color:var(--ink-2);margin:0;padding:12px 14px 14px}
+</style>
+</head>
+<body class="seite seite-spreepokal">
+<!-- ══ Magazin-Kopf (magazin-umbau.js) ══ -->
+<div class="topline">
+  <div class="mz-wrap">
+    <span><b>Spreeliga Monolog</b></span>
+    <span class="sep hide-s">|</span>
+    <span class="hide-s">Das Magazin zur Spreeliga</span>
+    <span class="push"></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Hell/Dunkel umschalten">◐<span class="txt"> Hell/Dunkel</span></button>
+  </div>
+</div>
+<div class="masthead klein" id="kopfband">
+  <div class="mz-wrap">
+    <a class="brand" href="portal.html">
+      <img class="signet" src="monolog-signet.webp" alt="" onerror="this.style.display='none'">
+      <div class="brand-name"><small>Spreeliga</small><strong>Monolog</strong></div>
+    </a>
+  </div>
+</div>
+<nav class="ressorts" aria-label="Rubriken">
+  <div class="mz-wrap">
+    <a class="mini" href="portal.html" aria-label="Spreeliga Monolog – Start"><img src="monolog-signet.webp" alt=""></a>
+    <a href="portal.html">Start</a>
+    <a href="portal.html#spieltag">Spieltag</a>
+    <a href="portal.html#liga">Liga &amp; Tabellen</a>
+    <a class="aktiv" href="spreepokal.html">Spreepokal</a>
+    <a href="portal.html#manager">Manager</a>
+    <a href="geschichte.html">Geschichte</a>
+    <a href="statistik.html">Statistik</a>
+    <a href="chronik.html">Chronik</a>
+    <a href="videos.html">Videos</a>
+  </div>
+</nav>
+<!-- ══ /Magazin-Kopf ══ -->
+<main>
+  <div class="mz-wrap">
+    <header class="sp-held">
+      <img src="spreepokal-pokal.webp" alt="Der Spreepokal">
+      <div><span class="dach">K.-o.-Wettbewerb der Spreeliga</span><h1>Spreepokal 2026/27</h1><p class="sp-stand">Ausgelost · Start am 15. Spieltag</p></div>
+    </header>
+    <div class="sp-baum">
+<section class="sp-runde"><h3>Runde 1<small>ST 15 + 16</small></h3><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">Spiel A</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z"><span class="sp-h">H</span><img class="sp-av" src="Avatare/Schulle.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-schulle.html">Schulle</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div><div class="sp-z"><span class="sp-h"></span><img class="sp-av" src="Avatare/Nico.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-nico.html">Nico</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">Spiel B</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z"><span class="sp-h">H</span><img class="sp-av" src="Avatare/Oli.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-oli.html">Oli</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div><div class="sp-z"><span class="sp-h"></span><img class="sp-av" src="Avatare/Fabi.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-fabi.html">Fabi</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">Spiel C</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z"><span class="sp-h">H</span><img class="sp-av" src="Avatare/Gordon.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-gordon.html">Gordon</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div><div class="sp-z"><span class="sp-h"></span><img class="sp-av" src="Avatare/Sche.webp" alt="" onerror="this.style.visibility='hidden'"><a class="sp-n" href="manager-sche.html">Sche</a><span class="sp-p">–</span><span class="sp-p">–</span><span class="sp-p sp-s">–</span></div></div><div class="sp-spiel sp-frei"><div class="sp-sk"><span class="sp-t">Freilose · direkt ins Viertelfinale</span></div><div class="sp-freireihe"><a href="manager-luki.html"><img src="Avatare/Luki.webp" alt="" onerror="this.style.visibility='hidden'"><b>Luki</b></a><a href="manager-chris.html"><img src="Avatare/Chris.webp" alt="" onerror="this.style.visibility='hidden'"><b>Chris</b></a><a href="manager-mary.html"><img src="Avatare/Mary.webp" alt="" onerror="this.style.visibility='hidden'"><b>Mary</b></a><a href="manager-marco.html"><img src="Avatare/Marco.webp" alt="" onerror="this.style.visibility='hidden'"><b>Marco</b></a><a href="manager-tim.html"><img src="Avatare/Tim.webp" alt="" onerror="this.style.visibility='hidden'"><b>Tim</b></a></div></div></section>
+<section class="sp-runde"><h3>Viertelfinale<small>ST 17 + 18</small></h3><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">VF 1</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">VF 2</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">VF 3</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">VF 4</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 16</span></div></div></section>
+<section class="sp-runde"><h3>Halbfinale<small>ST 19 + 20</small></h3><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">HF 1</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 18</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 18</span></div></div><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">HF 2</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 18</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Auslosung nach ST 18</span></div></div></section>
+<section class="sp-runde"><h3>Finale<small>ST 21 + 22</small></h3><div class="sp-spiel sp-final"><div class="sp-sk"><span class="sp-t">Finale</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Sieger Halbfinale</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Sieger Halbfinale</span></div></div><h3 class="sp-p3">Spiel um Platz 3<small>ST 21 + 22</small></h3><div class="sp-spiel"><div class="sp-sk"><span class="sp-t">Platz 3</span><span class="sp-p">Hin</span><span class="sp-p">Rück</span><span class="sp-p">Σ</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Verlierer Halbfinale</span></div><div class="sp-z leer"><span class="sp-h"></span><span class="sp-av">?</span><span class="sp-n">Verlierer Halbfinale</span></div></div></section>
+</div>
+    <div class="raster">
+      <article class="karte artikel">
+        <div class="inhalt">
+          <span class="dach">Spreepokal</span>
+          <h1>Das Objekt der Begierde hat jetzt einen Namen: Der Spreepokal ist da!</h1>
+          <p class="meta">Spreeliga 2026/27 · Spreepokal · Spreeliga Monolog</p>
+<p class="lead">Einundzwanzig Jahre lang gab es in der Spreeliga genau einen Titel: die Meisterschale. Wer sie nicht nach Hause brachte, ging leer aus – und hatte bis zum Sommer viel Zeit zum Nachdenken. Damit ist jetzt Schluss. Nach der Winterpause startet der <b>Spreepokal</b>, der erste K.-o.-Wettbewerb in der Geschichte der Liga. Ein Novum! Und eines mit ordentlich Fallhöhe.</p>
+<h2>So funktioniert's</h2>
+<ul class="sp-liste"><li><b>Elf Manager, ein Pokal, K.-o.-System.</b> Jede Runde mit Hin- und Rückspiel, gewertet wird schlicht die Managerspiel-Punktzahl des jeweiligen Spieltags. Die Summe aus beiden Spielen entscheidet.</li><li><b>Runde 1 (Spieltag 15 und 16):</b> Fünf Manager haben per Los ein Freilos bekommen, die übrigen sechs spielen drei Partien.</li><li><b>Viertelfinale (ST 17/18):</b> Die fünf Freilos-Teams kommen in Topf 1, die drei Sieger aus Runde 1 in Topf 2. Jeder Erstrunden-Sieger bekommt ein Freilos-Team zugelost, die zwei übrigen Freilos-Teams spielen gegeneinander.</li><li><b>Halbfinale (ST 19/20)</b>, danach <b>Finale und Spiel um Platz 3 (ST 21/22).</b></li><li><b>Gleichstand nach zwei Spielen?</b> Dann gilt Europapokal-Arithmetik: Weiter ist, wer im eigenen Auswärtsspiel mehr Punkte geholt hat. Ist auch das gleich, entscheidet das Los – live in der Sendung.</li><li><b>Jede Runde wird einzeln ausgelost</b>, live im Spreeliga Monolog, mit echtem Zufall im Moment des Tastendrucks. Wer zuerst gezogen wird, hat im Hinspiel Heimrecht.</li></ul>
+<p>Und ja: Der Pokal hat seine eigenen Gesetze. Wer in der Liga hinterherläuft, kann hier in vier Doppelspieltagen alles gutmachen. Wer oben steht, kann sich an einem schwachen Wochenende ganz schnell verabschieden. Man weiß es nicht.</p>
+<h2>Die Auslosung: Das Los hat gesprochen</h2>
+<p>Der Greifautomat hat geliefert. <b>Freilose für die erste Runde</b> haben:</p>
+<p><b>Luki · Chris · Mary · Marco · Tim</b></p>
+<p>Durchatmen, Füße hochlegen, zuschauen. Wer gegen wen im Viertelfinale ran muss, entscheidet sich erst nach Spieltag 16.</p>
+<p><b>Die Paarungen der ersten Runde</b> (Heim im Hinspiel zuerst):</p>
+<table class="tabelle sp-tab"><thead><tr><th>Partie</th><th>Hinspiel ST 15 (8.–10.1.)</th><th>Rückspiel ST 16 (12./13.1.)</th></tr></thead><tbody><tr><td>A</td><td>Schulle – Nico</td><td>Nico – Schulle</td></tr><tr><td>B</td><td>Oli – Fabi</td><td>Fabi – Oli</td></tr><tr><td>C</td><td>Gordon – Sche</td><td>Sche – Gordon</td></tr></tbody></table>
+<p>Der Knaller der Runde steht in Spiel C: Gordon gegen Sche, nach 13 Spieltagen Zweiter gegen Dritter der Liga. Einer der beiden Verfolger ist nach dem 16. Spieltag raus – autsch! Und Tabellenführer Oli? Muss gegen Fabi ran und weiß: Im Pokal zählt die Tabelle genau gar nichts. Der Pokal hat anderswo schon so manchen Favoriten in die Schranken gewiesen. Gut, bei uns noch nicht – aber es gibt ja für alles ein erstes Mal.</p>
+<p>Achtung, der Kalender hat es in sich: Der 16. Spieltag läuft unter der Woche, und zwischen Rückspiel und Viertelfinal-Hinspiel liegen nur wenige Tage. Wer im Januar die Aufstellung verschläft, fliegt. Stichwort Konstanz – diesmal im Doppelpack.</p>
+<p>Wer holt den ersten Spreepokal der Geschichte? Wir werden es erleben. Viel Glück allen elf – und Respekt schon jetzt an den, der sich als Erster in die Pokalvitrine eintragen darf! 🏆</p>
+        </div>
+      </article>
+      <aside>
+        <div class="widget">
+          <div class="widget-kopf"><span class="liga-badge" style="background:var(--red)"></span><div><h3>Termine</h3><p>Hin- und Rückspiel je Runde</p></div></div>
+          <table class="sp-termine"><tbody><tr><td>Runde 1</td><td>ST 15 + 16<small>8.–10.1. · 12./13.1.</small></td></tr><tr><td>Viertelfinale</td><td>ST 17 + 18<small>ab 16.1.</small></td></tr><tr><td>Halbfinale</td><td>ST 19 + 20</td></tr><tr><td>Finale · Platz 3</td><td>ST 21 + 22</td></tr></tbody></table>
+        </div>
+        <div class="widget">
+          <div class="widget-kopf"><span class="liga-badge"></span><div><h3>Wertung</h3><p>So wird entschieden</p></div></div>
+          <p class="sp-regeln">Punkte aus Hin- und Rückspiel. Bei Gleichstand zählen die Auswärtspunkte, danach entscheidet das Los – live in der Sendung. H = Heimrecht im Hinspiel. Ab dem Viertelfinale wird jede Runde neu ausgelost.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<!-- ══ Magazin-Fuß (magazin-umbau.js) ══ -->
+<div class="fuss" role="contentinfo">
+  <div class="mz-wrap">
+    <img src="monolog-signet.webp" alt="Spreeliga Monolog" onerror="this.style.display='none'">
+    <div>
+      <nav>
+        <a href="portal.html#spieltag">Spieltag</a>
+        <a href="portal.html#liga">Liga &amp; Tabellen</a>
+        <a href="spreepokal.html">Spreepokal</a>
+        <a href="portal.html#manager">Manager</a>
+        <a href="geschichte.html">Geschichte</a>
+        <a href="statistik.html">Statistik</a>
+        <a href="chronik.html">Chronik</a>
+        <a href="videos.html">Videos</a>
+      </nav>
+      Spreeliga Monolog – das Magazin zur Spreeliga · private Liga im Kicker Managerspiel Interactive
+    </div>
+  </div>
+</div>
+<script src="magazin.js"></script>
+</body>
+</html>
