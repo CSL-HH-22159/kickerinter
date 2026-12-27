@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Pokalraum · Spreeliga Monolog</title>
+<meta name="description" content="Die Hall of Fame der Spreeliga: alle Meister seit 2005 – zum Durchlaufen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e3020f;--ink:#12161c;--gold:#e9c46a;--gold-2:#b8862b;--holz:#1c0d07;
+  --f-head:"Barlow Condensed","Arial Narrow",sans-serif;--f-body:"Source Sans 3","Segoe UI",sans-serif;--f-gravur:"Cinzel",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--holz);overflow:hidden;font-family:var(--f-body);color:#f3e9d8;-webkit-user-select:none;user-select:none}
+
+/* ---------- Szene ---------- */
+#szene{position:fixed;inset:0;perspective:760px;perspective-origin:50% 46%;overflow:hidden;background:radial-gradient(ellipse 50% 45% at 50% 46%,#3a1a0c 0%,#120703 75%)}
+#welt{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;transform-style:preserve-3d}
+.boden{background:url(pokalraum-boden.webp) center top/var(--bw) auto repeat-y}
+.decke{background:url(pokalraum-decke.webp) 0 0/600px 600px repeat;filter:brightness(.85)}
+.wand{height:700px;top:-450px;background:linear-gradient(rgba(10,3,1,.75),rgba(10,3,1,0) 70px,rgba(10,3,1,0) calc(100% - 90px),rgba(10,3,1,.8)),url(pokalraum-wand.webp) 0 0/700px 700px repeat-x}
+.endwand{background:url(pokalraum-wand.webp) 0 0/700px 700px repeat-x}
+.endwand::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px rgba(10,3,1,.75);background:linear-gradient(rgba(10,3,1,.7),rgba(10,3,1,0) 90px,rgba(10,3,1,0) calc(100% - 70px),rgba(10,3,1,.7))}
+#nebel{position:fixed;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse 24% 26% at 50% 46%,rgba(14,5,2,.78) 0%,rgba(14,5,2,.45) 45%,rgba(14,5,2,0) 100%)}
+#vignette{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(0,0,0,0) 55%,rgba(8,3,1,.55) 100%)}
+.endwand{overflow:hidden}
+.endwand>.ew-bild{position:absolute;bottom:0}
+.endwand img.ew{position:absolute;inset:0;width:100%;height:100%;display:block}
+.licht{width:420px;height:560px;top:-470px;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 50% 18%,rgba(255,214,140,.32),rgba(255,214,140,0) 70%)}
+
+/* ---------- Vitrine ---------- */
+.vitrine{width:300px;height:450px;top:-380px;cursor:pointer}
+.vitrine .kasten{position:absolute;left:0;right:0;top:0;height:368px;border-radius:4px;overflow:hidden;
+  background:url(pokalraum-samt.webp) 0 0/256px;box-shadow:inset 0 0 50px rgba(0,0,0,.75),0 0 0 6px #3b1d0e,0 0 0 8px var(--gold-2),0 10px 30px rgba(0,0,0,.6)}
+.vitrine .kasten::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 0,rgba(255,230,170,.38),transparent 70%);pointer-events:none}
+.vitrine .kasten::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0 18%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 62%,rgba(255,255,255,.07) 70%,rgba(255,255,255,0) 80%);pointer-events:none}
+.vitrine .sockel{position:absolute;left:-12px;right:-12px;bottom:0;height:76px;border-radius:3px;
+  background:linear-gradient(#4a2412,#24100a);box-shadow:inset 0 3px 0 var(--gold-2),0 8px 20px rgba(0,0,0,.6)}
+.vitrine .schild{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:84%;padding:6px 8px;text-align:center;
+  background:linear-gradient(#f3dc94,#c39232);color:#2b1a00;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 0 0 1px rgba(90,60,0,.5)}
+.schild b{display:block;font-family:var(--f-gravur);font-weight:900;font-size:22px;line-height:1.1}
+.schild span{display:block;font-family:var(--f-head);font-weight:700;font-size:15px;line-height:1.15;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vitrine:hover .kasten{box-shadow:inset 0 0 50px rgba(0,0,0,.6),0 0 0 6px #3b1d0e,0 0 0 8px var(--gold),0 0 40px rgba(255,210,120,.45)}
+
+/* Pokal mit beschriftbarem Schild (Gier-Fassung) */
+.pokal{position:absolute;left:50%;bottom:8px;height:330px;aspect-ratio:427/800;transform:translateX(-50%);filter:drop-shadow(0 12px 14px rgba(0,0,0,.55))}
+.pokal img{width:100%;height:100%;display:block}
+.pokal .gravur{position:absolute;left:31.21%;top:80.59%;width:49.14%;height:12.75%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#24170a;font-family:var(--f-gravur);font-weight:700;line-height:1.05;
+  text-shadow:0 1px 0 rgba(255,240,200,.45)}
+.pokal .gravur b{font-size:calc(var(--h) * .042)}
+.pokal .gravur span{font-size:calc(var(--h) * .03);white-space:nowrap}
+.pokal.sp img{object-fit:contain}
+
+/* ---------- Eingang (Portal) ---------- */
+#portal{position:fixed;inset:0;z-index:30;overflow:hidden;background:#120703;transition:opacity 1.1s ease .15s}
+#portal .bild{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);
+  background:url(pokalraum-portal.webp) center/100% 100% no-repeat;transform-origin:50% 62%;transition:transform 1.3s cubic-bezier(.55,0,.2,1)}
+#portal .schrift{position:absolute;left:33.6%;top:18.4%;width:33%;height:11.4%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--f-gravur);color:#3a2504;text-shadow:0 1px 0 rgba(255,240,190,.55),0 -1px 0 rgba(0,0,0,.25);text-align:center;line-height:1}
+#portal .schrift b{font-weight:900;font-size:2.15vmax;letter-spacing:.06em}
+#portal .schrift span{font-weight:700;font-size:.95vmax;letter-spacing:.32em;margin-top:.45vmax}
+#portal .los{position:absolute;left:50%;bottom:7vh;transform:translateX(-50%);font-family:var(--f-head);font-weight:800;font-size:22px;letter-spacing:.12em;text-transform:uppercase;
+  color:#2b1a00;background:linear-gradient(#f6e09a,#c8962f);border:0;border-radius:3px;padding:12px 26px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.6)}
+#portal .los small{display:block;font-size:12px;letter-spacing:.06em;font-weight:600;text-transform:none;opacity:.8}
+#portal.rein .bild{transform:translate(-50%,-50%) scale(3.2)}
+#portal.rein{opacity:0;pointer-events:none}
+
+/* ---------- Endwand-Inhalt ---------- */
+.ende-rahmen{position:absolute;left:28.6%;top:20.4%;width:42.8%;height:41.7%;display:flex;flex-direction:column;align-items:center;padding:1.2% 3%;color:#f3e2b8;text-align:center}
+.ende-rahmen h3{font-family:var(--f-gravur);font-weight:900;font-size:38px;letter-spacing:.05em;color:var(--gold);text-shadow:0 2px 0 #3b1d0e}
+.ende-rahmen p{font-family:var(--f-head);font-weight:700;font-size:20px;text-shadow:0 1px 2px rgba(0,0,0,.8);letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;color:#e8d2a0}
+.ende-liste{display:grid;grid-template-columns:1fr 1fr;column-gap:170px;row-gap:4px;width:calc(100% + 30px);margin:0 -15px;font-family:var(--f-head);font-size:23px;font-weight:700;white-space:nowrap;color:#fff4dc;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+.ende-liste div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(233,196,106,.25)}
+.ende-liste i{font-style:normal;color:var(--gold)}
+.ende-pokal{position:absolute;left:50%;aspect-ratio:533/1000;transform:translateX(-50%);filter:drop-shadow(0 18px 18px rgba(0,0,0,.6));cursor:pointer}
+.ende-pokal img{width:100%;height:100%}
+
+/* ---------- Bedienung ---------- */
+#kopf{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:14px;padding:10px 18px 18px;background:linear-gradient(rgba(18,7,3,.95),rgba(18,7,3,0));z-index:10}
+#kopf a{color:#f3e9d8;text-decoration:none;font-weight:600;font-size:14px}
+#kopf h1{white-space:nowrap;font-family:var(--f-gravur);font-weight:900;font-size:24px;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+#kopf .push{flex:1}
+#zeit{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:16px 18px 16px;background:linear-gradient(rgba(18,7,3,0),rgba(18,7,3,.96) 40%)}
+#jahre{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+#jahre::-webkit-scrollbar{display:none}
+#jahre button{flex:1 0 auto;min-width:46px;border:0;background:#2b1409;color:#c7ab7c;font-family:var(--f-head);font-weight:700;font-size:14px;padding:6px 4px;border-radius:3px;cursor:pointer;border-bottom:3px solid transparent}
+#jahre button.an{background:#4a2412;color:#fff;border-bottom-color:var(--gold)}
+#tipp{font-size:13px;color:#c7ab7c;margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#tipp b{color:#f3e9d8}
+.knopf{position:fixed;top:50%;z-index:10;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:2px solid rgba(233,196,106,.5);background:rgba(18,7,3,.6);color:var(--gold);font-size:22px;cursor:pointer}
+#vor{right:16px}#zurueck{left:16px}
+@media(max-width:700px){#kopf h1{font-size:15px}#portal .los small{display:none}#kopf a{font-size:12px}.knopf{top:auto;bottom:118px;margin:0}#tipp .lang{display:none}#portal .schrift b{font-size:3.2vmax}#portal .schrift span{font-size:1.3vmax}}
+
+/* ---------- Karte (Magazin-Look) ---------- */
+#karte{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(10,4,2,.72);padding:16px}
+#karte.auf{display:flex}
+#karte .k{width:min(560px,100%);max-height:92vh;overflow:auto;background:#fff;color:var(--ink);border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5);border-top:6px solid var(--red)}
+.k-kopf{display:flex;gap:16px;align-items:center;padding:18px 20px 12px}
+.k-kopf img{height:96px;flex:none}
+.k-kopf .dach{font-family:var(--f-head);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.k-kopf h2{font-family:var(--f-head);font-weight:800;font-size:34px;line-height:1;margin:2px 0 4px}
+.k-kopf p{color:#4a5361;font-weight:600}
+.k table{width:100%;border-collapse:collapse;font-size:15px}
+.k th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#7c8594;text-align:left;padding:6px 20px;border-bottom:1px solid #dfe2e7}
+.k td{padding:7px 20px;border-top:1px solid #eef0f3}
+.k td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.k tr.m td{background:#fff8e1;font-weight:700}
+.k tr.m td:first-child{color:#a67600}
+.k-fuss{padding:10px 20px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#7c8594}
+.k-fuss a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:9px 14px;border-radius:3px;font-size:14px}
+.k-zu{float:right;border:0;background:none;font-size:26px;line-height:1;padding:10px 14px;cursor:pointer;color:#7c8594}
+</style>
+</head>
+<body>
+<div id="szene"><div id="welt"></div></div><div id="nebel"></div><div id="vignette"></div>
+<div id="kopf"><a href="portal.html">← Spreeliga Monolog</a><span class="push"></span><h1>Hall of Fame</h1><span class="push"></span><a href="chronik.html">Chronik →</a></div>
+<button class="knopf" id="zurueck" aria-label="Zurück">‹</button><button class="knopf" id="vor" aria-label="Weiter">›</button>
+<div id="zeit"><div id="jahre"></div><div id="tipp"><span><span class="lang"><b>Scrollen</b>, Pfeiltasten oder </span><b>Wischen</b>: durch den Gang laufen · <b>Vitrine antippen</b>: Meister und Tabelle</span><span id="pos"></span></div></div>
+<div id="karte" role="dialog" aria-modal="true"><div class="k" id="kinhalt"></div></div>
+<div id="portal"><div class="bild"><div class="schrift"><b>SPREELIGA</b><span>HALL OF FAME · SEIT 2005</span></div></div>
+  <button class="los" id="eintreten">Eintreten<small>oder scrollen, wischen, Pfeiltaste</small></button></div>
+<script>
+'use strict';
+const SAISONS = [{"jahr_nr": 1, "saison": "2005/06", "titel": "Jahr 1 – Der Anfang", "chronik": "saison-1.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1089, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Nico Schneider", "punkte": 1083, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Jörg Lindemann", "punkte": 960, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Christoph Schlegel", "punkte": 890, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Gordon Winkel", "punkte": 823, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Marco Woelki", "punkte": 813, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Wilhelm Hufnagel", "punkte": 651, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Jan Rogge", "punkte": 620, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Jack Neca", "punkte": 511, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 10, "name": "Matthias Steinicke", "punkte": 221, "meister": false, "spaeter_dazu": true, "spieltagssiege": null}], "fuss": "10 Manager · Ø 766 Pkt · * erst im Saisonverlauf dazu"}, {"jahr_nr": 2, "saison": "2006/07", "titel": "Jahr 2 – Erste Verstärkungen", "chronik": "saison-2.html", "meister": ["Gordon Winkel"], "tabelle": [{"rang": 1, "name": "Gordon Winkel", "punkte": 973, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Christoph Schlegel", "punkte": 942, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Oliver Nicklisch", "punkte": 917, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Nico Wechsel", "punkte": 875, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Jack Neca", "punkte": 826, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Friderike Stiehr", "punkte": 721, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Martin Barth", "punkte": 688, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Marco Woelki", "punkte": 669, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Nico Schneider", "punkte": 627, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 10, "name": "Sebastian Schwiening", "punkte": 602, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 11, "name": "Matthias Steinicke", "punkte": 533, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "11 Manager · Ø 761 Pkt"}, {"jahr_nr": 3, "saison": "2007/08", "titel": "Jahr 3 – Der Kern formt sich", "chronik": "saison-3.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 872, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Gordon Winkel", "punkte": 768, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Marco Woelki", "punkte": 672, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Matthias Steinicke", "punkte": 652, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Martin Barth", "punkte": 612, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Nico Wechsel", "punkte": 611, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Nico Schneider", "punkte": 550, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Jack Neca", "punkte": 434, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Christoph Schlegel", "punkte": 288, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "9 Manager · Ø 607 Pkt"}, {"jahr_nr": 4, "saison": "2008/09", "titel": "Jahr 4 – Packender Zweikampf", "chronik": "saison-4.html", "meister": ["Nico Schneider"], "tabelle": [{"rang": 1, "name": "Nico Schneider", "punkte": 940, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Oliver Nicklisch", "punkte": 913, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Marco Woelki", "punkte": 852, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Nico Wechsel", "punkte": 832, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Julian Schrobbach", "punkte": 818, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Marco Krüger", "punkte": 721, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Gordon Winkel", "punkte": 712, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Nico Egal", "punkte": 638, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Matthias Steinicke", "punkte": 563, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "9 Manager · Ø 777 Pkt"}, {"jahr_nr": 5, "saison": "2009/10", "titel": "Jahr 5 – Der große Skandal", "chronik": "saison-5.html", "meister": ["Marco Woelki"], "tabelle": [{"rang": 1, "name": "Marco Woelki", "punkte": 1190, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Jack Neca", "punkte": 1130, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Oliver Nicklisch", "punkte": 1074, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Julian Schrobbach", "punkte": 1006, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Nico Wechsel", "punkte": 966, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Nico Schneider", "punkte": 883, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Matthias Steinicke", "punkte": 874, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Christoph Schlegel", "punkte": 819, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Gordon Winkel", "punkte": 810, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 10, "name": "Nils Urdahl", "punkte": 706, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "10 Manager · Ø 946 Pkt"}, {"jahr_nr": 6, "saison": "2010/11", "titel": "Jahr 6 – Neuer Meister, neue Ära", "chronik": "saison-6.html", "meister": ["Nico Wechsel"], "tabelle": [{"rang": 1, "name": "Nico Wechsel", "punkte": 1222, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Marco Woelki", "punkte": 1151, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Gordon Winkel", "punkte": 1022, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Nico Schneider", "punkte": 908, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Jack Neca", "punkte": 885, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Gordan Tremer", "punkte": 872, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Gabor Fischer", "punkte": 801, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Oliver Nicklisch", "punkte": 718, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 9, "name": "Achim Achimski", "punkte": 610, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 10, "name": "Christoph Schlegel", "punkte": 560, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "10 Manager · Ø 875 Pkt · Meister: Arno (Nico Wechsel-Konto)"}, {"jahr_nr": 7, "saison": "2011/12", "titel": "Jahr 7 – Das Jahrhundertfinale", "chronik": "saison-7.html", "meister": ["Nico Schneider", "Gordan Tremer"], "tabelle": [{"rang": 1, "name": "Nico Schneider", "punkte": 1173, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 1, "name": "Gordan Tremer", "punkte": 1173, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Nico Wechsel", "punkte": 1159, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Oliver Nicklisch", "punkte": 1137, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Gordon Winkel", "punkte": 1023, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Marco Woelki", "punkte": 1016, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Jack Neca", "punkte": 843, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "7 Manager · Ø 1.075 Pkt"}, {"jahr_nr": 8, "saison": "2012/13", "titel": "Jahr 8 – Dunkle Wolken ziehen auf", "chronik": "saison-8.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1323, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Gordon Winkel", "punkte": 1316, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Nico Wechsel", "punkte": 1263, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Gordan Tremer", "punkte": 1145, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Marco Woelki", "punkte": 1008, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Nico Schneider", "punkte": 998, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Jack Neca", "punkte": 956, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Matthias Steinicke", "punkte": 839, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "8 Manager · Ø 1.106 Pkt"}, {"jahr_nr": 9, "saison": "2013/14", "titel": "Jahr 9 – Olis Rekordsaison", "chronik": "saison-9.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1466, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Nico Wechsel", "punkte": 1267, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Matthias Steinicke", "punkte": 1220, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Gordon Winkel", "punkte": 1109, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Jack Neca", "punkte": 1096, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Gordan Tremer", "punkte": 1050, "meister": false, "spaeter_dazu": true, "spieltagssiege": null}, {"rang": 7, "name": "Nico Schneider", "punkte": 1044, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Marco Woelki", "punkte": 1023, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "8 Manager · Ø 1.159 Pkt · * Punktzahl geschätzt"}, {"jahr_nr": 10, "saison": "2014/15", "titel": "Jahr 10 – Das Jubiläum der Resignation", "chronik": "saison-10.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1484, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Gordon Winkel", "punkte": 1309, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Nico Schneider", "punkte": 1275, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Matthias Steinicke", "punkte": 1268, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Nico Wechsel", "punkte": 1235, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Marco Woelki", "punkte": 1054, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Jack Neca", "punkte": 956, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "7 Manager · Ø 1.226 Pkt"}, {"jahr_nr": 11, "saison": "2015/16", "titel": "Jahr 11 – Tim bricht den Fluch", "chronik": "saison-11.html", "meister": ["Tim Kurz"], "tabelle": [{"rang": 1, "name": "Tim Kurz", "punkte": 1431, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Oliver Nicklisch", "punkte": 1290, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Marco Woelki", "punkte": 1259, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Nico Wechsel", "punkte": 1180, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Gordon Winkel", "punkte": 1128, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Nico Schneider", "punkte": 1122, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Jack Neca", "punkte": 991, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Christoph Schlegel", "punkte": 934, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "8 Manager · Ø 1.167 Pkt"}, {"jahr_nr": 12, "saison": "2016/17", "titel": "Jahr 12 – Gordons Comeback", "chronik": "saison-12.html", "meister": ["Gordon Winkel"], "tabelle": [{"rang": 1, "name": "Gordon Winkel", "punkte": 1582, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Oliver Nicklisch", "punkte": 1424, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Nico Schneider", "punkte": 1233, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Tim Kurz", "punkte": 1198, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Nico Wechsel", "punkte": 1119, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Christoph Schlegel", "punkte": 1092, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Marco Woelki", "punkte": 1027, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Jack Neca", "punkte": 611, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "8 Manager · Ø 1.161 Pkt"}, {"jahr_nr": 13, "saison": "2017/18", "titel": "Jahr 13 – Das Seuchenjahr", "chronik": "saison-13.html", "meister": ["Nico Schneider"], "tabelle": [{"rang": 1, "name": "Nico Schneider", "punkte": 1209, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Gordon Winkel", "punkte": 1081, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Oliver Nicklisch", "punkte": 1075, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Christoph Schlegel", "punkte": 1057, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Tim Kurz", "punkte": 1036, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Nico Wechsel", "punkte": 957, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Marco Woelki", "punkte": 844, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 8, "name": "Jack Neca", "punkte": 681, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "8 Manager · Ø 993 Pkt"}, {"jahr_nr": 14, "saison": "2018/19", "titel": "Jahr 14 – Beste Saison aller Zeiten", "chronik": "saison-14.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1548, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Nico Wechsel", "punkte": 1432, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Tim Kurz", "punkte": 1310, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Christoph Schlegel", "punkte": 1270, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Nico Schneider", "punkte": 1150, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Gordon Winkel", "punkte": 1130, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Marco Woelki", "punkte": 1067, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "7 Manager · Ø 1.272 Pkt"}, {"jahr_nr": 15, "saison": "2019/20", "titel": "Jahr 15 – Die Corona-Saison", "chronik": "saison-15.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1297, "meister": true, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 2, "name": "Tim Kurz", "punkte": 1100, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 3, "name": "Nico Schneider", "punkte": 1089, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 4, "name": "Christoph Schlegel", "punkte": 901, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 5, "name": "Nico Wechsel", "punkte": 864, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 6, "name": "Gordon Winkel", "punkte": 836, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}, {"rang": 7, "name": "Marco Woelki", "punkte": 705, "meister": false, "spaeter_dazu": false, "spieltagssiege": null}], "fuss": "7 Manager · Ø 970 Pkt · ⚠ Corona-Unterbrechung"}, {"jahr_nr": 16, "saison": "2020/21", "titel": "Jahr 16 – Spieltagssiege als neue Statistik", "chronik": "saison-16.html", "meister": ["Oliver Nicklisch"], "tabelle": [{"rang": 1, "name": "Oliver Nicklisch", "punkte": 1413, "meister": true, "spaeter_dazu": false, "spieltagssiege": "9"}, {"rang": 2, "name": "Tim Kurz", "punkte": 1396, "meister": false, "spaeter_dazu": false, "spieltagssiege": "7"}, {"rang": 3, "name": "Nico Wechsel", "punkte": 1340, "meister": false, "spaeter_dazu": false, "spieltagssiege": "10"}, {"rang": 4, "name": "Christoph Schlegel", "punkte": 1087, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 5, "name": "Marco Woelki", "punkte": 1051, "meister": false, "spaeter_dazu": false, "spieltagssiege": "1"}, {"rang": 6, "name": "Gordon Winkel", "punkte": 1008, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}, {"rang": 6, "name": "Nico Schneider", "punkte": 1008, "meister": false, "spaeter_dazu": false, "spieltagssiege": "1"}], "fuss": "7 Manager · Ø 1.186 Pkt · ★ = Spieltagssiege (erstmals erfasst)"}, {"jahr_nr": 17, "saison": "2021/22", "titel": "Jahr 17 – Der große Tausch", "chronik": "saison-17.html", "meister": ["Gordon Winkel"], "tabelle": [{"rang": 1, "name": "Gordon Winkel", "punkte": 2201, "meister": true, "spaeter_dazu": false, "spieltagssiege": "13"}, {"rang": 2, "name": "Nico Wechsel", "punkte": 1894, "meister": false, "spaeter_dazu": false, "spieltagssiege": "7"}, {"rang": 3, "name": "Christoph Schlegel", "punkte": 1864, "meister": false, "spaeter_dazu": false, "spieltagssiege": "3"}, {"rang": 4, "name": "Marco Woelki", "punkte": 1840, "meister": false, "spaeter_dazu": false, "spieltagssiege": "5"}, {"rang": 5, "name": "Nico Schneider", "punkte": 1701, "meister": false, "spaeter_dazu": false, "spieltagssiege": "5"}, {"rang": 6, "name": "Tim Kurz", "punkte": 1684, "meister": false, "spaeter_dazu": false, "spieltagssiege": "–"}, {"rang": 7, "name": "Oliver Nicklisch", "punkte": 1648, "meister": false, "spaeter_dazu": false, "spieltagssiege": "1"}], "fuss": "7 Manager · Ø 1.833 Pkt · Regeländerung: doppelte Punkte für Einsätze"}, {"jahr_nr": 18, "saison": "2022/23", "titel": "Jahr 18 – Volljährig!", "chronik": "saison-18.html", "meister": ["Marco Woelki"], "tabelle": [{"rang": 1, "name": "Marco Woelki", "punkte": 2009, "meister": true, "spaeter_dazu": false, "spieltagssiege": "7,5"}, {"rang": 2, "name": "Nico Schneider", "punkte": 1951, "meister": false, "spaeter_dazu": false, "spieltagssiege": "6,5"}, {"rang": 3, "name": "Christoph Schlegel", "punkte": 1928, "meister": false, "spaeter_dazu": false, "spieltagssiege": "9"}, {"rang": 4, "name": "Oliver Nicklisch", "punkte": 1825, "meister": false, "spaeter_dazu": false, "spieltagssiege": "3"}, {"rang": 5, "name": "Tim Kurz", "punkte": 1735, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 6, "name": "Nico Wechsel", "punkte": 1729, "meister": false, "spaeter_dazu": false, "spieltagssiege": "1"}, {"rang": 7, "name": "Gordon Winkel", "punkte": 1727, "meister": false, "spaeter_dazu": false, "spieltagssiege": "3"}], "fuss": "7 Manager · Ø 1.843 Pkt"}, {"jahr_nr": 19, "saison": "2023/24", "titel": "Jahr 19 – Christoph nach 14 Jahren", "chronik": "saison-19.html", "meister": ["Christoph Schlegel"], "tabelle": [{"rang": 1, "name": "Christoph Schlegel", "punkte": 2254, "meister": true, "spaeter_dazu": false, "spieltagssiege": "9"}, {"rang": 2, "name": "Tim Kurz", "punkte": 2186, "meister": false, "spaeter_dazu": false, "spieltagssiege": "5"}, {"rang": 3, "name": "Gordon Winkel", "punkte": 2139, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 4, "name": "Oliver Nicklisch", "punkte": 2114, "meister": false, "spaeter_dazu": false, "spieltagssiege": "9"}, {"rang": 5, "name": "Marco Woelki", "punkte": 2095, "meister": false, "spaeter_dazu": false, "spieltagssiege": "6"}, {"rang": 6, "name": "Nico Schneider", "punkte": 1885, "meister": false, "spaeter_dazu": false, "spieltagssiege": "0"}, {"rang": 7, "name": "Nico Wechsel", "punkte": 1723, "meister": false, "spaeter_dazu": false, "spieltagssiege": "1"}], "fuss": "7 Manager · Ø 2.057 Pkt"}, {"jahr_nr": 20, "saison": "2024/25", "titel": "Jahr 20 – Jubiläum & Pokal", "chronik": "saison-20.html", "meister": ["Christoph Schlegel"], "tabelle": [{"rang": 1, "name": "Christoph Schlegel", "punkte": 1864, "meister": true, "spaeter_dazu": false, "spieltagssiege": "3"}, {"rang": 2, "name": "Fabian Schulz", "punkte": 1818, "meister": false, "spaeter_dazu": false, "spieltagssiege": "6"}, {"rang": 3, "name": "Tim Kurz", "punkte": 1776, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}, {"rang": 4, "name": "Oliver Nicklisch", "punkte": 1759, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 5, "name": "Gordon Winkel", "punkte": 1754, "meister": false, "spaeter_dazu": false, "spieltagssiege": "6"}, {"rang": 6, "name": "Nico Schneider", "punkte": 1693, "meister": false, "spaeter_dazu": false, "spieltagssiege": "6,5"}, {"rang": 7, "name": "Michael Marienwald", "punkte": 1686, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2,5"}, {"rang": 8, "name": "Marco Woelki", "punkte": 1638, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}, {"rang": 9, "name": "Nico Wechsel", "punkte": 1308, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}], "fuss": "9 Manager · Ø 1.700 Pkt · Regeländerung: doppelte Punkte für Assists"}, {"jahr_nr": 21, "saison": "2025/26", "titel": "Jahr 21 – Der Monolog-Jahrgang", "chronik": "saison-21.html", "meister": ["Gordon Winkel"], "tabelle": [{"rang": 1, "name": "Gordon Winkel", "punkte": 2240, "meister": true, "spaeter_dazu": false, "spieltagssiege": "6"}, {"rang": 2, "name": "Tim Kurz", "punkte": 2100, "meister": false, "spaeter_dazu": false, "spieltagssiege": "5"}, {"rang": 3, "name": "Oliver Nicklisch", "punkte": 2047, "meister": false, "spaeter_dazu": false, "spieltagssiege": "5"}, {"rang": 4, "name": "Michael Marienwald", "punkte": 2040, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 5, "name": "Christoph Schlegel", "punkte": 1972, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}, {"rang": 6, "name": "Nico Schneider", "punkte": 1946, "meister": false, "spaeter_dazu": false, "spieltagssiege": "4"}, {"rang": 7, "name": "Fabian Schulz", "punkte": 1770, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2"}, {"rang": 8, "name": "Nico Wechsel", "punkte": 1724, "meister": false, "spaeter_dazu": false, "spieltagssiege": "2,5"}, {"rang": 9, "name": "Marco Woelki", "punkte": 1719, "meister": false, "spaeter_dazu": false, "spieltagssiege": "3,5"}], "fuss": "9 Manager · Ø 1.951 Pkt · Zweitbeste Ligasaison aller Zeiten"}];            /* aus saisons.json, älteste zuerst */
+const SCHMAL = innerWidth < 700;
+const ABST = 520, BREITE = SCHMAL ? 860 : 1400, HALB = BREITE / 2;
+const $ = id => document.getElementById(id);
+const welt = $('welt');
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const saisonKurz = s => s.replace(/^20(\d\d)\/(\d\d)$/,'$1/$2');
+
+/* Pokal (Gier-Fassung) mit eingraviertem Schild */
+function pokal(hoehe, oben, unten, cls=''){
+  return `<div class="pokal ${cls}" style="height:${hoehe}px;--h:${hoehe}px"><img src="pokalraum-pokal-leer.webp" alt="">
+    <div class="gravur"><b>${esc(oben)}</b>${unten.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`;
+}
+
+/* ---------- Raum: neueste Saison vorne, in die Tiefe = zurück in die Geschichte ---------- */
+const reihe = [{typ:'sp'}, ...SAISONS.slice().reverse().map(s=>({typ:'saison',s}))];
+const LAENGE = (reihe.length + 1.2) * ABST, L = LAENGE + 400;
+welt.style.setProperty('--bw', BREITE+'px');
+function teil(cls, html, css){ const d=document.createElement('div'); d.className='f '+cls; d.innerHTML=html||''; Object.assign(d.style,css); welt.appendChild(d); return d; }
+/* in Stücken bauen: sehr große 3D-Flächen zeichnet der Browser nicht zuverlässig */
+/* kurze Stücke, damit jedes Stück nach Entfernung abgedunkelt werden kann (Tiefe) */
+const SEG = 700, flaechen = [];
+const flaeche = (d, zMitte) => { flaechen.push({el:d, z:zMitte}); return d; };
+for(let z=0; z<L; z+=SEG){
+  const zm = 400 - z - SEG/2;
+  flaeche(teil('boden','',{width:BREITE+'px',left:-HALB+'px',height:SEG+'px',backgroundPosition:`center ${-z}px`,transformOrigin:'50% 0',transform:`translate3d(0px,250px,${400-z}px) rotateX(-90deg)`}), zm);
+  flaeche(teil('decke','',{width:BREITE+'px',left:-HALB+'px',height:SEG+'px',backgroundPosition:`0 ${-z}px`,transformOrigin:'50% 0',transform:`translate3d(0px,-460px,${400-z}px) rotateX(-90deg)`}), zm);
+  for(const s of [-1,1]) flaeche(teil('wand','',{width:SEG+'px',transformOrigin:'0 50%',transform:`translate3d(${s*HALB}px,0px,${400-z}px) rotateY(90deg)`}), zm);
+}
+
+/* Endwand: Wandbild ohne Boden (1672x798), unten bündig mit dem Gang-Boden; Sockel steht als eigene Fläche davor */
+const ES = SCHMAL ? 710/798 : BREITE/1672, EH = 798*ES, EW = 1672*ES;   /* Handy: Bild füllt die Wandhöhe, Seiten werden abgeschnitten */
+const meisterZahl = {}; SAISONS.forEach(s=>s.meister.forEach(m=>{ meisterZahl[m]=(meisterZahl[m]||0)+1; }));
+const geteilt = new Set(SAISONS.filter(s=>s.meister.length>1).flatMap(s=>s.meister));
+const liste = Object.entries(meisterZahl).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+const EWH = Math.max(EH, 710);
+const ende = teil('endwand',`<div class="ew-bild" style="height:${EH}px;width:${EW}px;left:${(BREITE-EW)/2}px"><img class="ew" src="pokalraum-endwand.webp" alt=""><div class="ende-rahmen"><h3>Die Meister</h3><p>${SAISONS[0].saison} – ${SAISONS[SAISONS.length-1].saison}</p>
+  <div class="ende-liste">${liste.map(([n,z])=>`<div><span>${esc(n)}</span><i>${z}${geteilt.has(n)?'*':''}×</i></div>`).join('')}</div></div>
+  </div>`,
+  {width:BREITE+'px',height:EWH+'px',left:-HALB+'px',top:(250-EWH)+'px',transform:`translate3d(0px,0px,${-LAENGE}px)`});
+/* Sockel + Pokal: Sockel 392x293 (Bildpunkte), Oberkante bei 31 px; leicht vor der Wand */
+const SW=392*ES, SH=293*ES;
+/* Schatten in den Ecken am Gang-Ende: Seitenwände und Boden werden zur Stirnwand hin dunkler */
+for(const s of [-1,1]) teil('ecke','',{width:'420px',height:'700px',top:'-450px',pointerEvents:'none',
+  background:'linear-gradient(90deg,rgba(10,3,1,0),rgba(10,3,1,.7))',transformOrigin:'0 50%',
+  transform:`translate3d(${s*(HALB-2)}px,0px,${-LAENGE+420}px) rotateY(90deg)`});
+teil('ecke','',{width:BREITE+'px',left:-HALB+'px',height:'260px',pointerEvents:'none',
+  background:'linear-gradient(rgba(10,3,1,0),rgba(10,3,1,.6))',transformOrigin:'50% 0',
+  transform:`translate3d(0px,249px,${-LAENGE+260}px) rotateX(-90deg)`});
+/* Fläche hoch genug für Sockel + Pokal: ein Filter (Abdunkeln) schneidet alles außerhalb ab */
+const PH = 272*ES, SGES = SH + PH;
+const sockel = teil('sockel3d',`<img src="pokalraum-sockel.webp" alt="" style="position:absolute;left:0;bottom:0;width:100%;height:${SH}px">
+  <div class="ende-pokal" id="endepokal" style="height:${PH}px;bottom:${(293-36)*ES}px"><img src="pokalraum-pokal.webp" alt="Der Meisterpokal der Spreeliga"></div>`,
+  {width:SW+'px',height:SGES+'px',left:(-SW/2)+'px',top:(250-SGES)+'px',transform:`translate3d(0px,0px,${-LAENGE+90}px)`});
+if(SCHMAL){ const r=ende.querySelector('.ende-rahmen'); r.querySelector('.ende-liste').style.display='none'; }
+
+reihe.forEach((r,i)=>{
+  const z=-(i+0.6)*ABST, links=i%2===0;
+  let html, cls='vitrine';
+  if(r.typ==='sp'){
+    html=`<div class="kasten"><div class="pokal sp" style="height:300px"><img src="spreepokal-pokal.webp" alt=""></div></div>
+      <div class="sockel"><div class="schild"><b>Spreepokal</b><span>Bald: der erste Pokalsieger</span></div></div>`;
+  } else {
+    const s=r.s;
+    html=`<div class="kasten">${pokal(330, saisonKurz(s.saison), s.meister)}</div>
+      <div class="sockel"><div class="schild"><b>${esc(s.saison)}</b><span>${s.meister.map(esc).join(' & ')}</span></div></div>`;
+  }
+  const d=teil(cls,html,{transformOrigin: links?'0 50%':'100% 50%',
+    transform:`translate3d(${links?-HALB+20:HALB-320}px,0px,${z}px) rotateY(${links?55:-55}deg)`});
+  teil('licht','',{transform:`translate3d(${links?-HALB+2:HALB-2}px,0px,${z-190}px) rotateY(${links?90:-90}deg) translateX(-210px)`});
+  r.el=d; r.z=z;
+  d.addEventListener('click',()=>{ if(!zieht) oeffne(i); });
+});
+
+/* ---------- Kamera ---------- */
+let ziel=0, cam=0, zieht=false, drin=false;
+const MAX = LAENGE - (SCHMAL ? 120 : 300);     /* letzte Station: dicht vor der Endwand */
+const stationZ = i => i>=reihe.length ? MAX : i*ABST;
+const klemme = v => Math.max(0, Math.min(MAX, v));
+function eintreten(){ if(drin) return; drin=true; $('portal').classList.add('rein'); }
+function schritt(n){ if(!drin){ eintreten(); return; } ziel=klemme(Math.round(ziel/ABST+n)*ABST); }
+$('eintreten').onclick=eintreten;
+addEventListener('wheel',e=>{ e.preventDefault(); if(!drin){ if(e.deltaY>0) eintreten(); return; } ziel=klemme(ziel+e.deltaY*1.1); },{passive:false});
+addEventListener('keydown',e=>{
+  if($('karte').classList.contains('auf')){ if(e.key==='Escape') zu(); return; }
+  if(['ArrowUp','ArrowRight','w','PageDown',' '].includes(e.key)){ e.preventDefault(); schritt(1); }
+  if(['ArrowDown','ArrowLeft','s','PageUp'].includes(e.key)){ e.preventDefault(); schritt(-1); }
+  if(e.key==='Enter'){ drin ? oeffne(Math.round(cam/ABST)) : eintreten(); }
+});
+let ty=null, t0=0;
+addEventListener('touchstart',e=>{ ty=e.touches[0].clientY; t0=ziel; zieht=false; },{passive:true});
+addEventListener('touchmove',e=>{ if(ty==null) return; const d=ty-e.touches[0].clientY; if(Math.abs(d)>8) zieht=true;
+  if(!drin){ if(d>40) eintreten(); return; } ziel=klemme(t0+d*3); },{passive:true});
+addEventListener('touchend',()=>{ ty=null; setTimeout(()=>zieht=false,50); });
+$('vor').onclick=()=>schritt(1); $('zurueck').onclick=()=>schritt(-1);
+
+/* Jahresleiste */
+const stationen=[...reihe.map(r=>r.typ==='sp'?'🏆':saisonKurz(r.s.saison)),'★'];
+$('jahre').innerHTML = stationen.map((t,i)=>`<button data-i="${i}" title="${i===reihe.length?'Die Meister':''}">${t}</button>`).join('');
+$('jahre').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; eintreten(); ziel=stationZ(+b.dataset.i); };
+const knoepfe=[...$('jahre').children];
+$('endepokal').addEventListener('click',()=>{ if(!zieht) oeffneEnde(); });
+
+flaechen.push({el:ende, z:-LAENGE}, {el:sockel, z:-LAENGE+90});
+const hell = d => Math.max(.3, Math.min(1, 1.12 - d/6500));   /* Licht nimmt in die Tiefe ab */
+let letzteCam = null;
+let letzte=-1;
+function bild(){
+  cam += (ziel-cam)*0.09; if(Math.abs(ziel-cam)<0.3) cam=ziel;
+  welt.style.transform=`translate3d(0,0,${cam - (SCHMAL ? 330 : 0)}px)`;
+  if(letzteCam===null || Math.abs(cam-letzteCam)>2){ letzteCam=cam;
+    for(const r of reihe){ const d=-r.z-cam; r.el.style.opacity = d< -300 ? 0 : 1; r.el.style.filter=`brightness(${hell(d).toFixed(2)})`; }
+    /* Tiefe: Nebel über dem Fluchtpunkt statt Abdunkeln einzelner Stücke (kein Streifen-Flimmern); nahe der Stirnwand ausblenden */
+    for(const f of flaechen){ if(!f.el.classList.contains('decke')) continue; const d=-f.z-cam; f.el.style.opacity = Math.max(0, Math.min(1, 1.35 - d/4200)).toFixed(2); }
+    $('nebel').style.opacity = Math.max(0, Math.min(1, (LAENGE - cam - 700) / 2600)).toFixed(2);
+  }
+  const st=Math.min(reihe.length, Math.round(cam/ABST));
+  if(st!==letzte){ letzte=st;
+    knoepfe.forEach((k,i)=>k.classList.toggle('an',i===st));
+    knoepfe[st]?.scrollIntoView({block:'nearest',inline:'center'});
+    const r=reihe[st];
+    $('pos').textContent = !r ? 'Die Meister · Ende des Gangs' : r.typ==='sp' ? 'Eingang · Spreepokal' : `${r.s.saison} · Jahr ${r.s.jahr_nr}`;
+    try{ history.replaceState(null,'', !r ? '#meister' : r.typ==='sp' ? location.pathname : '#'+r.s.saison.replace('/','-')); }catch(e){}
+  }
+  requestAnimationFrame(bild);
+}
+/* Sprung per Adresse, z. B. pokalraum.html#2013-14 oder #meister: Portal überspringen */
+const h=location.hash.slice(1);
+const hi = h==='meister' ? reihe.length : reihe.findIndex(r=>r.s&&r.s.saison===h.replace('-','/'));
+if(hi>0){ ziel=cam=stationZ(hi); drin=true; $('portal').style.display='none'; }
+requestAnimationFrame(bild);
+
+/* ---------- Karten ---------- */
+function karte(html){ $('kinhalt').innerHTML=`<button class="k-zu" aria-label="Schließen">×</button>`+html; $('karte').classList.add('auf'); $('kinhalt').querySelector('.k-zu').onclick=zu; }
+function oeffne(i){
+  const r=reihe[i]; if(!r){ oeffneEnde(); return; }
+  if(r.typ==='sp') return karte(`<div class="k-kopf"><img src="spreepokal-pokal.webp" alt=""><div><span class="dach">Spreepokal · seit 2026/27</span><h2>Die Vitrine ist noch leer</h2><p>Hier steht bald der erste Pokalsieger der Spreeliga.</p></div></div><div class="k-fuss"><span></span><a href="spreepokal.html">Zum Turnierbaum →</a></div>`);
+  const s=r.s;
+  karte(`<div class="k-kopf"><img src="pokalraum-pokal.webp" alt=""><div><span class="dach">Saison ${esc(s.saison)} · Jahr ${s.jahr_nr}</span><h2>${s.meister.map(esc).join(' & ')}</h2><p>${esc(s.titel.replace(/^Jahr \d+ – /,''))}</p></div></div>
+   <table><thead><tr><th>#</th><th>Manager</th><th style="text-align:right">Punkte</th></tr></thead><tbody>
+   ${s.tabelle.map(z=>`<tr class="${z.meister||(z.rang===1&&s.meister.includes(z.name))?'m':''}"><td>${z.rang}</td><td>${esc(z.name)}${z.spaeter_dazu?' *':''}</td><td class="n">${z.punkte.toLocaleString('de-DE')}</td></tr>`).join('')}
+   </tbody></table><div class="k-fuss"><span>${esc(s.fuss)}</span><a href="${s.chronik}">Zum Chronik-Text →</a></div>`);
+}
+function oeffneEnde(){
+  karte(`<div class="k-kopf"><img src="pokalraum-pokal.webp" alt=""><div><span class="dach">Der Meisterpokal · seit 2024/25</span><h2>Alle Meister</h2><p>${SAISONS.length} Saisons, ein Pokal – alle Sieger sind eingraviert.</p></div></div>
+   <table><thead><tr><th>Saison</th><th>Meister</th><th style="text-align:right">Punkte</th></tr></thead><tbody>
+   ${SAISONS.slice().reverse().map(s=>`<tr><td>${esc(s.saison)}</td><td>${s.meister.map(esc).join(' & ')}</td><td class="n">${s.tabelle[0].punkte.toLocaleString('de-DE')}</td></tr>`).join('')}
+   </tbody></table><div class="k-fuss"><span>* geteilter Titel (punktgleich)</span><a href="chronik.html">Zur Chronik →</a></div>`);
+}
+function zu(){ $('karte').classList.remove('auf'); }
+$('karte').addEventListener('click',e=>{ if(e.target.id==='karte') zu(); });
+</script>
+</body>
+</html>
